@@ -71,7 +71,7 @@ def get_weekday(date_string):
 def calculate(expression):
     result = subprocess.run(
         ["bc", "-l"],
-        input=expression,
+        input=expression + "\n",
         capture_output=True,
         text=True,
         check=True
@@ -351,8 +351,7 @@ class McpServer(BaseHTTPRequestHandler):
         print(f"{self.address_string()} - {format % args}")
 
 
-server = HTTPServer(("0.0.0.0", 4231), McpServer)
-
-print("Server on http://localhost:4231")
+server = HTTPServer(("0.0.0.0", 10041), McpServer)
+print("Server on http://localhost:10041")
 
 server.serve_forever()

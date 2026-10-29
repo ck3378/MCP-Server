@@ -7,6 +7,7 @@ from datetime import datetime
 from datetime import date as Date
 import subprocess
 import time
+import sys
 
 
 PROTOCOL_VERSION = "2026-07-28"
@@ -351,7 +352,8 @@ class McpServer(BaseHTTPRequestHandler):
         print(f"{self.address_string()} - {format % args}")
 
 
-server = HTTPServer(("0.0.0.0", 10041), McpServer)
-print("Server on http://localhost:10041")
+port = int(sys.argv[1]) if len(sys.argv) > 1 else 10041
 
+server = HTTPServer(("0.0.0.0", port), McpServer)
+print(f"Server listening on port {port}")
 server.serve_forever()
